@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Beranda Utama</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            color: #333;
+            padding-bottom: 300px;
+        }
+
+        /* Header Utama */
+        header {
+            background-color: #e65100;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 22px; }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Info Saldo & Koin */
+        .wallet-section {
+            background-color: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .wallet-item { text-align: center; }
+        .wallet-item span { display: block; font-size: 12px; color: #777; margin-bottom: 4px; }
+        .wallet-item strong { font-size: 16px; color: #e65100; }
+
+        /* Menu Kategori Layanan */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            background-color: white;
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            text-decoration: none;
+            color: #333;
+            border: 1px solid transparent;
+        }
+
+        .menu-item:hover { transform: scale(1.03); border-color: #e65100; }
+        .menu-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+        .menu-title { font-size: 13px; font-weight: bold; }
+
+        /* Banner Promo */
+        .promo-banner {
+            background: linear-gradient(135deg, #ff9800, #e65100);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* Kolom Pencarian */
+        .search-container {
+            position: sticky;
+            top: 65px;
+            background-color: #f4f6f8;
+            padding: 10px 0;
+            z-index: 900;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .search-input:focus { border-color: #e65100; }
+        .section-title { font-size: 16px; font-weight: bold; margin: 15px 0 10px 0; color: #444; }
+
+        /* Grid Produk */
+        .grid-produk {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* Area kartu bisa diklik untuk detail */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .card:hover { transform: translateY(-2px); }
+
+        .card-img {
+            width: 100%;
+            height: 120px;
+            background-color: #ffe0b2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .card-content {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title { margin: 0 0 6px 0; font-size: 15px; font-weight: bold; }
+        .card-price { color: #e65100; font-weight: bold; font-size: 15px; margin-bottom: 10px; }
+
+        /* Pengatur Jumlah (+ / -) */
+        .qty-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            margin-top: auto;
+        }
+
+        .btn-qty {
+            background-color: #e0e0e0;
+            border: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 40px;
+        }
+        
+        .qty-value { font-weight: bold; font-size: 14px; }
+
+        /* Tombol Aksi Ganda */
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-action {
+            flex: 1;
+            border: none;
+            padding: 8px 4px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-add-cart { background-color: #fff3e0; color: #e65100; border: 1px solid #e65100; }
+        .btn-buy-now { background-color: #e65100; color: white; }
+
+        /* BARU: Struktur Halaman Detail / Modal Melayang */
+        .modal-detail {
+            display: none; /* Tersembunyi di awal */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .btn-close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            background-color: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .modal-img {
+            width: 100%; height: 200px;
+            background-color: #ffe0b2;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 60px;
+        }
+
+        .modal-body { padding: 20px; }
+        .modal-desc { color: #666; font-size: 14px; line-height: 1.5; margin: 15px 0; }
+
+        /* Tampilan Keranjang Belanja Detail Melayang di Bawah */
+        .footer-cart-expanded {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background-color: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            z-index: 2000;
+            border-top-left-radius: 16px; border-top-right-radius: 16px;
+        }
+
+        .cart-header {
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-top-left-radius: 16px; border-top-right-radius: 16px;
+            border-bottom: 1px solid #eee;
+            color: #e65100; font-size: 14px;
+        }
+
+        .cart-items-list { max-height: 120px; overflow-y: auto; padding: 10px 20px; }
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #eee; }
+        .item-discount-tag { color: #2e7d32; font-size: 11px; display: block; font-weight: bold; }
+        .cart-summary-bar { padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background-color: white; }
+        .total-price { font-size: 18px; font-weight: bold; color: #e65100; }
+        .btn-checkout-final { background-color: #e65100; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .not-found { grid-column: span 2; text-align: center; color: #999; padding: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FoodExpress 🍔</h1>
+        <div>Halo, <strong>Pelanggan</strong> 👋</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="wallet-section">
+            <div class="wallet-item">
+                <span>Saldo ExpressPay</span>
+                <strong>Rp 150.000</strong>
+            </div>
+            <div style="border-left: 1px solid #eee; height: 35px;"></div>
+            <div class="wallet-item">
+                <span>Koin Cashback</span>
+                <strong>5.000 Koin</strong>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item" onclick="scrollKeMakanan()">
+                <span class="menu-icon">🍔</span>
+                <span class="menu-title">Pesan Makan</span>
+            </div>
+            <div class="menu-item" onclick="alert('Fitur Belanja Mart segera hadir!')">
+                <span class="menu-icon">🛒</span>
+                <span class="menu-title">ExpressMart</span>
+            </div>
+            <div class="menu-item" onclick="alert('Fitur Kirim Paket segera hadir!')">
+                <span class="menu-icon">📦</span>
+                <span class="menu-title">Kirim Paket</span>
+            </div>
+        </div>
+
+        <div class="promo-banner">
+            <strong>🔥 Diskon Produk Spesifik:</strong> Beli tiap menu 3-5 porsi diskon 5% | Beli >5 porsi diskon 10% dari item tersebut!
+        </div>
+
+        <div class="search-container" id="areaCari">
+            <input type="text" id="inputCari" class="search-input" placeholder="Mau makan apa hari ini? Cari di sini..." onkeyup="fiturCari()">
+        </div>
+
+        <div class="section-title">Menu Rekomendasi Hari Ini</div>
+
+        <div class="grid-produk">
+            
+            <div class="card" onclick="bukaDetail('produk1')">
+                <div class="card-img">Item🍗</div>
+                <div class="card-content">
+                    <h3 class="card-title">Ayam Geprek Korek</h3>
+                    <div class="card-price">Rp 15.000</div>
+                    <div class="qty-container" onclick="event.stopPropagation()">
+                        <button class="btn-qty" onclick="ubahJumlah('produk1', -1)">-</button>
+                        <span class="qty-value" id="qty-produk1">0</span>
+                        <button class="btn-qty" onclick="ubahJumlah('produk1', 1)">+</button>
+                    </div>
+                    <div class="action-buttons" onclick="event.stopPropagation()">
+                        <button class="btn-action btn-add-cart" onclick="masukKeranjang('produk1')">+ Keranjang</button>
+                        <button class="btn-action btn-buy-now" onclick="beliLangsung('produk1')">Beli Langsung</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="bukaDetail('produk2')">
+                <div class="card-img">🍳</div>
+                <div class="card-content">
+                    <h3 class="card-title">Mie Goreng Telur</h3>
+                    <div class="card-price">Rp 12.500</div>
+                    <div class="qty-container" onclick="event.stopPropagation()">
+                        <button class="btn-qty" onclick="ubahJumlah('produk2', -1)">-</button>
+                        <span class="qty-value" id="qty-produk2">0</span>
+                        <button class="btn-qty" onclick="ubahJumlah('produk2', 1)">+</button>
+                    </div>
+                    <div class="action-buttons" onclick="event.stopPropagation()">
+                        <button class="btn-action btn-add-cart" onclick="masukKeranjang('produk2')">+ Keranjang</button>
+                        <button class="btn-action btn-buy-now" onclick="beliLangsung('produk2')">Beli Langsung</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="bukaDetail('produk3')">
+                <div class="card-img">🥤</div>
+                <div class="card-content">
+                    <h3 class="card-title">Es Teh Manis Jumbo</h3>
+                    <div class="card-price">Rp 5.000</div>
+                    <div class="qty-container" onclick="event.stopPropagation()">
+                        <button class="btn-qty" onclick="ubahJumlah('produk3', -1)">-</button>
+                        <span class="qty-value" id="qty-produk3">0</span>
+                        <button class="btn-qty" onclick="ubahJumlah('produk3', 1)">+</button>
+                    </div>
+                    <div class="action-buttons" onclick="event.stopPropagation()">
+                        <button class="btn-action btn-add-cart" onclick="masukKeranjang('produk3')">+ Keranjang</button>
+                        <button class="btn-action btn-buy-now" onclick="beliLangsung('produk3')">Beli Langsung</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="bukaDetail('produk4')">
+                <div class="card-img">🍔</div>
+                <div class="card-content">
+                    <h3 class="card-title">Burger Keju Double</h3>
+                    <div class="card-price">Rp 25.000</div>
+                    <div class="qty-container" onclick="event.stopPropagation()">
+                        <button class="btn-qty" onclick="ubahJumlah('produk4', -1)">-</button>
+                        <span class="qty-value" id="qty-produk4">0</span>
+                        <button class="btn-qty" onclick="ubahJumlah('produk4', 1)">+</button>
+                    </div>
+                    <div class="action-buttons" onclick="event.stopPropagation()">
+                        <button class="btn-action btn-add-cart" onclick="masukKeranjang('produk4')">+ Keranjang</button>
+                        <button class="btn-action btn-buy-now" onclick="beliLangsung('produk4')">Beli Langsung</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="not-found" id="pesanKosong">Makanan tidak ditemukan 😢</div>
+
+        </div>
+    </div>
+
+    <div class="modal-detail" id="modalProduk" onclick="tutupDetail()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="btn-close-modal" onclick="tutupDetail()">X</button>
+            <div class="modal-img" id="modalIcon">🍗</div>
+            <div class="modal-body">
+                <h2 id="modalNama" style="margin:0; color:#e65100;">Nama Makanan</h2>
+                <div id="modalHarga" style="font-weight:bold; font-size:18px; margin-top:5px; color:#333;">Rp 0</div>
+                
+                <p class="modal-desc" id="modalDeskripsi">Deskripsi lengkap produk di sini...</p>
+                
+                <div class="qty-container" style="background-color: #f9f9f9; border: 1px solid #ddd;">
+                    <button class="btn-qty" id="modalBtnMinus">-</button>
+                    <span class="qty-value" id="modalQtyValue">0</span>
+                    <button class="btn-qty" id="modalBtnPlus">+</button>
+                </div>
+                
+                <div class="action-buttons" style="margin-top:15px;">
+                    <button class="btn-action btn-add-cart" id="modalBtnCart" style="padding:12px; font-size:13px;">+ Keranjang Belanja</button>
+                    <button class="btn-action btn-buy-now" id="modalBtnBuy" style="padding:12px; font-size:13px;">Beli Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-cart-expanded">
+        <div class="cart-header">🛒 Rincian Keranjang Belanja Kamu</div>
+        <div class="cart-items-list" id="listKeranjangDetail">
+            <div style="color: #999; text-align: center; font-size: 13px; padding: 10px;">Belum ada item di keranjang</div>
+        </div>
+        <div class="cart-summary-bar">
+            <div>
+                <span style="font-size: 13px; color:#666;">Total Pembayaran:</span>
+                <div class="total-price">Rp <span id="total-harga-akhir">0</span></div>
+            </div>
+            <button class="btn-checkout-final" onclick="checkoutFinal()">Pesan Sekarang</button>
+        </div>
+    </div>
+
+    <script>
+        // Database Produk + Tambah Deskripsi Produk Lengkap
+        let databaseProduk = {
+            produk1: { nama: "Ayam Geprek Korek", harga: 15000, qtyTerpilih: 0, diKeranjang: false, icon: "🍗", desc: "Ayam segar digoreng krispi dengan balutan tepung bumbu rahasia, lalu digeprek langsung dengan sambal korek asli yang super pedas dan disiram minyak kelapa panas. Mantap dicampur nasi hangat!" },
+            produk2: { nama: "Mie Goreng Telur", harga: 12500, qtyTerpilih: 0, diKeranjang: false, icon: "🍳", desc: "Mie telur kenyal racikan lokal yang ditumis dengan bumbu kecap manis premium, kol segar, caisim, bumbu bawang putih, serta disajikan lengkap dengan telur ceplok gurih di atasnya." },
+            produk3: { nama: "Es Teh Manis Jumbo", harga: 5000, qtyTerpilih: 0, diKeranjang: false, icon: "🥤", desc: "Seduhan daun teh alami berkualitas tinggi menghasilkan aroma teh yang pekat, dicampur gula pasir murni, dan disajikan dengan es batu kristal melimpah dalam cup berukuran jumbo 22oz." },
+            produk4: { nama: "Burger Keju Double", harga: 25000, qtyTerpilih: 0, diKeranjang: false, icon: "🍔", desc: "Roti bun bertabur wijen empuk diisi 2 lapis daging sapi panggang (juicy beef patty), 2 lembar keju cheddar lumer, acar timun, saus tomat, dan saus mustard khas FoodExpress." }
+        };
+
+        // Sinkronisasi counter utama
+        function ubahJumlah(id, perubahan) {
+            let produk = databaseProduk[id];
+            let hasil = produk.qtyTerpilih + perubahan;
+            if (hasil >= 0) {
+                produk.qtyTerpilih = hasil;
+                document.getElementById(`qty-${id}`).innerText = hasil;
+                if (hasil === 0) { item.diKeranjang = false; }
+                hitungSistemKeranjang();
+                
+                // Jika halaman detail sedang terbuka, update juga angkanya yang di dalam detail
+                if (document.getElementById('modalProduk').style.display === "flex") {
+                    document.getElementById('modalQtyValue').innerText = hasil;
+                }
+            }
+        }
+
+        // BARU: Fungsi Membuka Halaman Detail Produk Berisi Deskripsi
+        function bukaDetail(id) {
+            let produk = databaseProduk[id];
+            
+            // Masukkan data ke halaman detail melayang
+            document.getElementById('modalIcon').innerText = produk.icon;
+            document.getElementById('modalNama').innerText = produk.nama;
+            document.getElementById('modalHarga').innerText = "Rp " + produk.harga.toLocaleString('id-ID');
+            document.getElementById('modalDeskripsi').innerText = produk.desc;
+            document.getElementById('modalQtyValue').innerText = produk.qtyTerpilih;
+
+            // Hubungkan fungsi tombol-tombol belanja yang ada di dalam halaman detail
+            document.getElementById('modalBtnMinus').onclick = function() { ubahJumlah(id, -1); };
+            document.getElementById('modalBtnPlus').onclick = function() { ubahJumlah(id, 1); };
+            document.getElementById('modalBtnCart').onclick = function() { masukKeranjang(id); tutupDetail(); };
+            document.getElementById('modalBtnBuy').onclick = function() { beliLangsung(id); tutupDetail(); };
+
+            // Munculkan halaman detail
+            document.getElementById('modalProduk').style.display = "flex";
+        }
+
+        function tutupDetail() {
+            document.getElementById('modalProduk').style.display = "none";
+        }
+
+        // Aksi Belanja Cepat / Dari Detail
+        function masukKeranjang(id) {
+            let produk = databaseProduk[id];
+            if (produk.qtyTerpilih === 0) {
+                produk.qtyTerpilih = 1;
+                document.getElementById(`qty-${id}`).innerText = 1;
+            }
+            produk.diKeranjang = true;
+            hitungSistemKeranjang();
+            alert(`Berhasil memasukkan ${produk.nama} ke dalam keranjang belanja!`);
+        }
+
+        function beliLangsung(id) {
+            let produk = databaseProduk[id];
+            if (produk.qtyTerpilih === 0) {
+                produk.qtyTerpilih = 1;
+                document.getElementById(`qty-${id}`).innerText = 1;
+            }
+            produk.diKeranjang = true;
+            hitungSistemKeranjang();
+            checkoutFinal();
+        }
+
+        // Hitung Total Belanja + Diskon Terpisah Per Item
+        function hitungSistemKeranjang() {
+            let kontainerList = document.getElementById('listKeranjangDetail');
+            kontainerList.innerHTML = "";
+            let totalBayarSeluruhnya = 0;
+            let adaBarangDiKeranjang = false;
+
+            for (let kunci in databaseProduk) {
+                let item = databaseProduk[kunci];
+                if (item.diKeranjang && item.qtyTerpilih > 0) {
+                    adaBarangDiKeranjang = true;
+                    let hargaKotor = item.qtyTerpilih * item.harga;
+                    let diskonItem = 0;
+                    let teksDiskon = "";
+
+                    if (item.qtyTerpilih >= 3 && item.qtyTerpilih <= 5) {
+                        diskonItem = hargaKotor * 0.05;
+                        teksDiskon = `(Potongan 5% -Rp ${diskonItem.toLocaleString('id-ID')})`;
+                    } else if (item.qtyTerpilih > 5) {
+                        diskonItem = hargaKotor * 0.10;
+                        teksDiskon = `(Potongan 10% -Rp ${diskonItem.toLocaleString('id-ID')})`;
+                    }
+
+                    let hargaBersihItem = hargaKotor - diskonItem;
+                    totalBayarSeluruhnya += hargaBersihItem;
+
+                    let barisBaru = document.createElement('div');
+                    barisBaru.className = 'cart-item-row';
+                    barisBaru.innerHTML = `
+                        <div>
+                            <strong>${item.nama}</strong> (${item.qtyTerpilih}x)
+                            ${teksDiskon ? `<span class="item-discount-tag">${teksDiskon}</span>` : ''}
+                        </div>
+                        <div>Rp ${hargaBersihItem.toLocaleString('id-ID')}</div>
+                    `;
+                    kontainerList.appendChild(barisBaru);
+                }
+            }
+
+            if (!adaBarangDiKeranjang) {
+                kontainerList.innerHTML = `<div style="color: #999; text-align: center; font-size: 13px; padding: 10px;">Belum ada item di keranjang</div>`;
+            }
+            document.getElementById('total-harga-akhir').innerText = totalBayarSeluruhnya.toLocaleString('id-ID');
+        }
+
+        function fiturCari() {
+            let input = document.getElementById('inputCari').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            let ada = false;
+            for (let i = 0; i < cards.length; i++) {
+                let judul = cards[i].querySelector('.card-title').innerText.toLowerCase();
+                if(judul.includes(input)) { cards[i].style.display = "flex"; ada = true; } 
+                else { cards[i].style.display = "none"; }
+            }
+            document.getElementById('pesanKosong').style.display = ada ? "none" : "block";
+        }
+
+        function scrollKeMakanan() {
+            document.getElementById('areaCari').scrollIntoView({ behavior: 'smooth' });
+        }
+
+    function checkoutFinal() {
+    let total = document.getElementById('total-harga-akhir').innerText;
+    if (total === "0") {
+        alert("Keranjang belanjaanmu kosong, pilih makanan dulu ya!");
+    } else {
+        // Menyimpan data belanjaan secara aman untuk dibuka di halaman checkout
+        let dataBelanja = [];
+        for (let kunci in databaseProduk) {
+            let item = databaseProduk[kunci];
+            if (item.diKeranjang && item.qtyTerpilih > 0) {
+                let hargaKotor = item.qtyTerpilih * item.harga;
+                let diskonItem = 0;
+                if (item.qtyTerpilih >= 3 && item.qtyTerpilih <= 5) diskonItem = hargaKotor * 0.05;
+                else if (item.qtyTerpilih > 5) diskonItem = hargaKotor * 0.10;
+                
+                dataBelanja.push({
+                    nama: item.nama,
+                    qty: item.qtyTerpilih,
+                    hargaAsli: item.harga,
+                    hargaTotalBersih: (hargaKotor - diskonItem),
+                    diskon: diskonItem
+                });
+            }
+        }
+        
+        // Simpan ke memori browser dan pindah halaman
+        localStorage.setItem('keranjangBelanja', JSON.stringify(dataBelanja));
+        window.location.href = "checkout.html";
+    }
+}
+    </script>
+</body>
+</html>

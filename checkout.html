@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Halaman Checkout</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0;
+            background-color: #f4f6f8; color: #333;
+            padding-bottom: 100px;
+        }
+
+        header {
+            background-color: #e65100; color: white;
+            padding: 15px 20px; font-size: 18px; font-weight: bold;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .btn-kembali {
+            background: none; border: none; color: white;
+            font-size: 20px; cursor: pointer; font-weight: bold;
+        }
+
+        .container {
+            max-width: 600px; margin: 0 auto; padding: 15px; box-sizing: border-box;
+        }
+
+        .section-box {
+            background-color: white; padding: 15px;
+            border-radius: 12px; margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .box-title {
+            font-size: 14px; font-weight: bold; color: #777;
+            margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        /* Fitur Alamat */
+        .address-detail { font-size: 14px; line-height: 1.5; }
+        .address-badge {
+            background-color: #fff3e0; color: #e65100;
+            padding: 2px 6px; font-size: 11px; font-weight: bold;
+            border-radius: 4px; margin-right: 5px;
+        }
+        .btn-ubah-alamat {
+            color: #e65100; background: none; border: none;
+            font-size: 13px; font-weight: bold; cursor: pointer; padding: 0; margin-top: 8px;
+        }
+
+        /* List Produk */
+        .item-checkout-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 14px; padding: 10px 0; border-bottom: 1px dashed #eee;
+        }
+        .item-checkout-row:last-child { border: none; }
+        .discount-tag { color: #2e7d32; font-size: 11px; font-weight: bold; display: block; }
+
+        /* Opsi Pengiriman & Pembayaran */
+        select {
+            width: 100%; padding: 10px; border-radius: 8px;
+            border: 1px solid #ddd; font-size: 14px; outline: none; background-color: #fafafa;
+        }
+
+        /* Rincian Tagihan */
+        .billing-row {
+            display: flex; justify-content: space-between;
+            font-size: 14px; margin-bottom: 8px;
+        }
+        .billing-total {
+            font-size: 18px; font-weight: bold; color: #e65100;
+            border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px;
+        }
+
+        /* Footer Melayang */
+        .footer-payment {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background-color: white; padding: 15px 20px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+        }
+
+        .btn-order {
+            background-color: #e65100; color: white; border: none;
+            padding: 12px 35px; border-radius: 8px;
+            font-weight: bold; font-size: 16px; cursor: pointer;
+        }
+        .btn-order:hover { background-color: #bf4300; }
+
+        /* Pop-up Modal QRIS */
+        .modal-qris {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center; align-items: center;
+            padding: 20px;
+        }
+
+        .modal-qris-content {
+            background-color: white;
+            width: 100%; max-width: 400px;
+            border-radius: 16px; padding: 25px;
+            box-sizing: border-box; text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            animation: popUpSakit 0.3s ease;
+        }
+
+        @keyframes popUpSakit {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .qris-box-tiruan {
+            width: 200px; height: 200px;
+            margin: 20px auto;
+            border: 8px solid #333;
+            background-color: #fafafa;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            position: relative;
+        }
+        
+        .qris-logo {
+            background-color: #1a237e; color: white;
+            padding: 2px 8px; font-size: 12px; font-weight: bold;
+            border-radius: 4px; margin-bottom: 10px;
+        }
+
+        .qris-pattern {
+            width: 140px; height: 140px;
+            background-image: 
+                linear-gradient(45deg, #000 25%, transparent 25%), 
+                linear-gradient(-45deg, #000 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #000 75%), 
+                linear-gradient(-45deg, transparent 75%, #000 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            opacity: 0.8;
+        }
+
+        .btn-simulasi-sukses {
+            background-color: #2e7d32; color: white; border: none;
+            width: 100%; padding: 12px; border-radius: 8px;
+            font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="btn-kembali" onclick="window.location.href='beranda.html'">&larr;</button>
+        <span>Checkout Pesanan</span>
+    </header>
+
+    <div class="container">
+        
+        <div class="section-box">
+            <div class="box-title">📍 Alamat Pengiriman</div>
+            <div class="address-detail">
+                <strong><span class="address-badge">Rumah</span> Budi Santoso</strong> (+62 812-3456-7890)<br>
+                <span id="teksAlamat">Jalan Anggrek No. 12, Kelurahan Merdeka, Kecamatan Senang, Kota Jakarta Pusat, 10110.</span>
+            </div>
+            <button class="btn-ubah-alamat" onclick="ubahAlamat()">Ubah Alamat</button>
+        </div>
+
+        <div class="section-box">
+            <div class="box-title">🛍️ Rincian Pesanan</div>
+            <div id="tempatListProduk">
+                </div>
+        </div>
+
+        <div class="section-box">
+            <div class="box-title">🚚 Opsi Pengiriman</div>
+            <select id="pilihKurir" onchange="hitungSistemBayar()">
+                <option value="10000">Express Instan (1-2 Jam) - Rp 10.000</option>
+                <option value="5000">Express Hemat (Sameday) - Rp 5.000</option>
+                <option value="15000">Express Ekstra Cepat (30 Menit) - Rp 15.000</option>
+            </select>
+        </div>
+
+        <div class="section-box">
+            <div class="box-title">💳 Metode Pembayaran</div>
+            <select id="metodeBayar">
+                <option value="qris">📱 QRIS (E-Wallet Otomatis)</option>
+                <option value="wallet">ExpressPay (Saldo: Rp 150.000)</option>
+                <option value="cod">Bayar di Tempat (COD)</option>
+                <option value="tf">Transfer Bank / Virtual Account</option>
+            </select>
+        </div>
+
+        <div class="section-box">
+            <div class="box-title">🧾 Ringkasan Pembayaran</div>
+            <div class="billing-row">
+                <span>Subtotal untuk Produk</span>
+                <span>Rp <span id="billSubtotal">0</span></span>
+            </div>
+            <div class="billing-row">
+                <span>Subtotal Pengiriman (Ongkir)</span>
+                <span>Rp <span id="billOngkir">0</span></span>
+            </div>
+            <div class="billing-row">
+                <span>Biaya Layanan & Aplikasi</span>
+                <span>Rp 2.000</span>
+            </div>
+            <div class="billing-row text-discount" style="color: #2e7d32; font-weight: bold;">
+                <span>Total Potongan Diskon</span>
+                <span>-Rp <span id="billDiskon">0</span></span>
+            </div>
+            <div class="billing-row billing-total">
+                <span>Total Pembayaran</span>
+                <span>Rp <span id="billTotalAkhir">0</span></span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-qris" id="popQris">
+        <div class="modal-qris-content">
+            <h3 style="margin: 0; color: #1a237e;">Scan QRIS Untuk Membayar</h3>
+            <p style="font-size: 13px; color: #666; margin: 5px 0 15px 0;">Silakan scan kode QR ini menggunakan ShopeePay, GoPay, Dana, OVO, atau m-Banking kamu.</p>
+            
+            <div style="font-size: 22px; font-weight: bold; color: #e65100;">Rp <span id="qrisNominal">0</span></div>
+            
+            <div class="qris-box-tiruan">
+                <div class="qris-logo">QRIS GPN</div>
+                <div class="qris-pattern"></div>
+            </div>
+            
+            <p style="font-size: 11px; color: #999; font-style: italic;">*Ini adalah kode QR simulator FoodExpress</p>
+            
+            <button class="btn-simulasi-sukses" onclick="suksesBayarQris()">Saya Sudah Bayar &rarr;</button>
+        </div>
+    </div>
+
+    <div class="footer-payment">
+        <div>
+            <span style="font-size: 12px; color: #666;">Total Pembayaran</span>
+            <div style="font-size: 18px; font-weight: bold; color: #e65100;">Rp <span id="footerTotal">0</span></div>
+        </div>
+        <button class="btn-order" onclick="prosesBayarAkhir()">Buat Pesanan</button>
+    </div>
+
+    <script>
+        let produkTerbeli = JSON.parse(localStorage.getItem('keranjangBelanja')) || [];
+        let saldoExpressPay = 150000;
+
+        function jalankanAwal() {
+            let kontainer = document.getElementById('tempatListProduk');
+            
+            if (produkTerbeli.length === 0) {
+                kontainer.innerHTML = `<p style="text-align:center; color:#999;">Tidak ada data pesanan.</p>`;
+                return;
+            }
+
+            kontainer.innerHTML = "";
+            produkTerbeli.forEach(item => {
+                let baris = document.createElement('div');
+                baris.className = 'item-checkout-row';
+                baris.innerHTML = `
+                    <div>
+                        <strong>${item.nama}</strong>
+                        <span style="color:#777; font-size:12px;">(x${item.qty})</span>
+                        ${item.diskon > 0 ? `<span class="discount-tag">Diskon Kuantitas Terpasang</span>` : ''}
+                    </div>
+                    <div>Rp ${item.hargaTotalBersih.toLocaleString('id-ID')}</div>
+                `;
+                kontainer.appendChild(baris);
+            });
+
+            hitungSistemBayar();
+        }
+
+        function hitungSistemBayar() {
+            let subtotalProdukBersih = 0;
+            let totalPotonganDiskon = 0;
+
+            produkTerbeli.forEach(item => {
+                subtotalProdukBersih += item.hargaTotalBersih;
+                totalPotonganDiskon += item.diskon;
+            });
+
+            let hargaOngkir = parseInt(document.getElementById('pilihKurir').value);
+            let biayaAdmin = 2000;
+            
+            let totalFinal = subtotalProdukBersih + hargaOngkir + biayaAdmin;
+
+            document.getElementById('billSubtotal').innerText = (subtotalProdukBersih + totalPotonganDiskon).toLocaleString('id-ID');
+            document.getElementById('billOngkir').innerText = hargaOngkir.toLocaleString('id-ID');
+            document.getElementById('billDiskon').innerText = totalPotonganDiskon.toLocaleString('id-ID');
+            document.getElementById('billTotalAkhir').innerText = totalFinal.toLocaleString('id-ID');
+            document.getElementById('footerTotal').innerText = totalFinal.toLocaleString('id-ID');
+            document.getElementById('qrisNominal').innerText = totalFinal.toLocaleString('id-ID');
+        }
+
+        function ubahAlamat() {
+            let alamatBaru = prompt("Masukkan Alamat Pengiriman Baru Kamu:", document.getElementById('teksAlamat').innerText);
+            if (alamatBaru) {
+                document.getElementById('teksAlamat').innerText = alamatBaru;
+            }
+        }
+
+        function prosesBayarAkhir() {
+            let totalTagihan = parseInt(document.getElementById('footerTotal').innerText.replace(/\./g, ''));
+            let metode = document.getElementById('metodeBayar').value;
+
+            if (metode === 'qris') {
+                document.getElementById('popQris').style.display = "flex";
+            } else if (metode === 'wallet') {
+                if (saldoExpressPay < totalTagihan) {
+                    alert("Maaf, Saldo ExpressPay kamu tidak cukup!");
+                    return;
+                }
+                saldoExpressPay -= totalTagihan;
+                alert(`🎉 Pembayaran Sukses via ExpressPay!\nSisa Saldo: Rp ${saldoExpressPay.toLocaleString('id-ID')}\n\nKurir segera mengantar makananmu! 🛵`);
+                selesaiBelanjaSukses();
+            } else if (metode === 'cod') {
+                alert(`📦 Pesanan Berhasil Dibuat (Metode COD)!\nSilakan siapkan uang tunai sebesar Rp ${totalTagihan.toLocaleString('id-ID')} saat kurir sampai.`);
+                selesaiBelanjaSukses();
+            } else {
+                alert(`🏛️ Pesanan Dibuat!\nSilakan lakukan transfer ke Virtual Account FoodExpress sebesar Rp ${totalTagihan.toLocaleString('id-ID')}.`);
+                selesaiBelanjaSukses();
+            }
+        }
+
+        function suksesBayarQris() {
+            let total = document.getElementById('qrisNominal').innerText;
+            document.getElementById('popQris').style.display = "none";
+            alert(`✅ Sistem Mendeteksi Pembayaran QRIS Sebesar Rp ${total} BERHASIL!\n\nMenghubungkan ke WhatsApp Kurir...`);
+            selesaiBelanjaSukses();
+        }
+
+        // FUNGSI UTAMA WHATSAPP YANG SUDAH DIPERBAIKI TOTAL
+        function selesaiBelanjaSukses() {
+            let alamatLengkap = document.getElementById('teksAlamat').innerText;
+            let totalBayar = document.getElementById('billTotalAkhir').innerText;
+            
+            let elemenMetode = document.getElementById('metodeBayar');
+            let metodeTerpilih = elemenMetode.options[elemenMetode.selectedIndex].text;
+            
+            let elemenKurir = document.getElementById('pilihKurir');
+            let kurirTerpilih = elemenKurir.options[elemenKurir.selectedIndex].text;
+
+            let rincianProdukTeks = "";
+            produkTerbeli.forEach((item, index) => {
+                rincianProdukTeks += `${index + 1}. *${item.nama}* (x${item.qty}) -> Rp ${item.hargaTotalBersih.toLocaleString('id-ID')}%0A`;
+            });
+
+            // =========================================================================
+            // MASUKKAN NOMOR WHATSAPP KAMU DI SINI (Ganti 628123456789 dengan nomor asli)
+            // Harus diawali 62 (Kode Negara Indonesia), bukan angka 0.
+            // =========================================================================
+            let nomorTujuanWA = "6285180592417"; 
+
+            let teksPesan = `*🔔 ADA PESANAN BARU - FOODEXPRESS* %0A%0A` +
+                            `🛍️ *Daftar Belanjaan:*%0A${rincianProdukTeks}%0A` +
+                            `🚚 *Jasa Pengiriman:*%0A${kurirTerpilih}%0A%0A` +
+                            `💳 *Metode Pembayaran:*%0A${metodeTerpilih}%0A%0A` +
+                            `📍 *Alamat Pengiriman:*%0A${alamatLengkap}%0A%0A` +
+                            `💰 *TOTAL TAGIHAN:* *Rp ${totalBayar}*%0A%0A` +
+                            `_Mohon segera diproses ya Admin!_`;
+
+            // Hapus isi keranjang belanjaan browser setelah data sukses dibaca
+            localStorage.removeItem('keranjangBelanja');
+            
+            // Melempar data ke link WhatsApp resmi
+            window.location.href = `https://api.whatsapp.com/send?phone=${nomorTujuanWA}&text=${teksPesan}`;
+        }
+
+        window.onload = jalankanAwal;
+    </script>
+</body>
+</html>

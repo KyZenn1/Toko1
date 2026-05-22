@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Log In</title>
+    <style>
+        /* Mengatur tampilan dasar halaman */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Memperbaiki posisi box di tengah layar */
+        }
+
+        /* Kotak Log In (Card) */
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        .login-container h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #e65100;
+            text-align: center;
+        }
+
+        .login-container p {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Mengatur Form dan Input */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        /* Mengubah warna border saat kolom diklik */
+        .form-group input:focus {
+            outline: none;
+            border-color: #e65100;
+        }
+
+        /* Desain Tombol Log In */
+        .btn-login {
+            background-color: #e65100;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #bf4300;
+        }
+
+        /* Link tambahan di bawah */
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer-link a {
+            color: #e65100;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>FoodExpress 🍔</h2>
+        <p>Silakan masuk untuk mulai memesan makanan</p>
+
+        <form onsubmit="prosesLogin(event)">
+            <div class="form-group">
+                <label for="email">Email atau Nomor HP</label>
+                <input type="text" id="email" placeholder="Masukkan email atau no. HP" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Masuk</button>
+        </form>
+
+        <div class="footer-link">
+            Belum punya akun? <a href="#">Daftar Sekarang</a>
+        </div>
+    </div>
+
+    <script>
+        function prosesLogin(event) {
+            event.preventDefault(); // Mencegah reload halaman otomatis
+            
+            // Simulasi berhasil log in
+            alert("Log In Berhasil! Selamat Datang.");
+            
+            // Mengarahkan pengguna langsung ke halaman toko.html yang kamu buat tadi
+            window.location.href = "beranda.html"; 
+        }
+    </script>
+
+</body>
+</html>
